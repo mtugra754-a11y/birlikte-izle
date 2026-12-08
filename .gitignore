@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+cloudflared.exe
+cloudflared.log
+link.txt
+gh-auth.log

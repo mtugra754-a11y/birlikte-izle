@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Uzaktan birlikte film, dizi ve video izleyin. Biri ekranını paylaşır, diğeri canlı izler.">
+  <title>Birlikte İzle — Aynı anda, aynı yerde</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%9C%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">💜</span>
+      <span>Birlikte İzle</span>
+    </div>
+    <span class="tagline">aynı anda, aynı yerde</span>
+  </header>
+
+  <main>
+    <!-- Ana ekran -->
+    <section id="home-screen" class="screen">
+      <div class="hero">
+        <h1>Aynı filmi, aynı anda izleyin.</h1>
+        <p class="sub">
+          Biriniz ekranını paylaşır, diğeriniz canlı izler.
+          Netflix, YouTube, yerel dosya… fark etmez.
+        </p>
+      </div>
+
+      <div class="home-grid">
+        <div class="card">
+          <h2>Yeni oda oluştur</h2>
+          <p class="muted">Linki sevgilinle paylaş, odaya katılsın.</p>
+          <button id="btn-create" class="btn btn-primary btn-block" type="button">
+            Oda Oluştur
+          </button>
+        </div>
+
+        <div class="card">
+          <h2>Odaya katıl</h2>
+          <p class="muted">Sana gelen oda kodunu gir.</p>
+          <form id="join-form" class="join-row" autocomplete="off">
+            <input
+              id="input-code"
+              class="input"
+              name="code"
+              placeholder="Örn: K7F2QP"
+              maxlength="8"
+              spellcheck="false"
+              autocapitalize="characters"
+              aria-label="Oda kodu"
+            >
+            <button class="btn btn-secondary" type="submit">Katıl</button>
+          </form>
+        </div>
+      </div>
+
+      <p class="hint center">
+        İpucu: Sekme paylaşırken <strong>“Sekme sesini de paylaş”</strong> kutusunu
+        işaretlemeyi unutma.
+      </p>
+    </section>
+
+    <!-- Oda ekranı -->
+    <section id="room-screen" class="screen" hidden>
+      <div class="card room-head">
+        <div class="room-meta">
+          <span class="label">Oda kodu</span>
+          <strong id="room-code" class="room-code">------</strong>
+        </div>
+        <div class="room-actions">
+          <button id="btn-copy" class="btn btn-ghost" type="button">Linki Kopyala</button>
+          <button id="btn-home" class="btn btn-ghost" type="button">Ayrıl</button>
+        </div>
+        <p id="room-status" class="room-status" aria-live="polite">Oda hazırlanıyor…</p>
+      </div>
+
+      <!-- Ev sahibi paneli -->
+      <div id="host-panel" hidden>
+        <div class="host-grid">
+          <div class="card stage-card">
+            <div class="stage">
+              <video id="host-preview" muted autoplay playsinline></video>
+              <div id="host-placeholder" class="overlay">
+                <span class="overlay-icon" aria-hidden="true">🖥️</span>
+                <p>Henüz bir şey paylaşmıyorsun.</p>
+              </div>
+            </div>
+            <div class="stage-bar">
+              <button id="btn-share" class="btn btn-primary" type="button">
+                Ekranını Paylaş
+              </button>
+              <button id="btn-stop" class="btn btn-danger" type="button" hidden>
+                Paylaşımı Durdur
+              </button>
+            </div>
+            <p id="share-hint" class="hint">
+              Chrome'da sekme paylaşımı en iyi sonucu verir: sesi de aktarır.
+            </p>
+          </div>
+
+          <aside class="card side-card">
+            <h3>Nasıl çalışır?</h3>
+            <ol class="steps">
+              <li>Linki sevgiline gönder.</li>
+              <li>“Ekranını Paylaş”a bas, bir sekme seç.</li>
+              <li>“Sekme sesini de paylaş”ı işaretle.</li>
+              <li>O canlı izler. Hepsi bu! 🍿</li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+
+      <!-- İzleyici paneli -->
+      <div id="guest-panel" hidden>
+        <div class="card stage-card">
+          <div id="stage-wrap" class="stage">
+            <video id="guest-video" autoplay playsinline></video>
+            <div id="guest-overlay" class="overlay">
+              <div id="guest-spinner" class="spinner" aria-hidden="true"></div>
+              <p id="guest-overlay-text">Ev sahibinin yayını başlatması bekleniyor…</p>
+              <button id="btn-play" class="btn btn-primary" type="button" hidden>
+                ▶ İzlemeye Başla
+              </button>
+            </div>
+          </div>
+          <div class="stage-bar">
+            <span class="hint">Ses gelmiyorsa “İzlemeye Başla” düğmesine bas.</span>
+            <button id="btn-fullscreen" class="btn btn-ghost" type="button">
+              Tam Ekran
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Sadece ikiniz için 💜 — görüntü ve ses sunucudan geçmez, doğrudan
+    cihazlarınız arasında akar (P2P).
+  </footer>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <noscript>Bu uygulama için JavaScript gerekli.</noscript>
+  <script src="/static/app.js"></script>
+</body>
+</html>
